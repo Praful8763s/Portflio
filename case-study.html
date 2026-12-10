@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Case Study — Praful Sonwane Full Stack Developer</title>
+  <meta name="description" content="Technical architecture case study and GitHub repository overview by Full Stack Developer Praful Sonwane.">
+  <meta property="og:title" content="Project Case Study — Praful Sonwane">
+  <meta property="og:description" content="In-depth full-stack engineering case study covering architecture, APIs, database modeling, and GitHub source code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="./index.html">
+        <span>Praful Sonwane</span>
+        <span class="site-brand-sub">Full Stack Developer</span>
+      </a>
+      <nav class="header-nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./work.html" class="is-current">Projects &amp; Code</a>
+        <a href="./materials.html">Technical Skills</a>
+        <a href="./practice.html">Experience</a>
+        <a href="./about.html">About &amp; Education</a>
+        <a href="./inquiries.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-resume-btn" href="./assets/aistudio/full_stack_developer_resume_praful_76a6b1e1.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
+        <button id="nav-menu-btn" class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-dialog" aria-label="Open navigation menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="nav-dialog-backdrop" class="nav-dialog-backdrop" hidden>
+    <div id="nav-dialog" class="nav-dialog" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div>
+        <div class="nav-dialog-top">
+          <span class="mono-label">Praful Sonwane · Directory</span>
+          <button id="nav-dialog-close" class="nav-dialog-close" type="button">Close ✕</button>
+        </div>
+        <ul class="nav-dialog-list">
+          <li><a href="./index.html"><span><span class="nav-item-num">01</span><span class="nav-item-label">Home</span></span><span>→</span></a></li>
+          <li><a href="./work.html"><span><span class="nav-item-num">02</span><span class="nav-item-label">Projects &amp; Code</span></span><span>→</span></a></li>
+          <li><a href="./materials.html"><span><span class="nav-item-num">03</span><span class="nav-item-label">Technical Skills</span></span><span>→</span></a></li>
+          <li><a href="./practice.html"><span><span class="nav-item-num">04</span><span class="nav-item-label">Experience &amp; Process</span></span><span>→</span></a></li>
+          <li><a href="./about.html"><span><span class="nav-item-num">05</span><span class="nav-item-label">About &amp; Education</span></span><span>→</span></a></li>
+          <li><a href="./inquiries.html"><span><span class="nav-item-num">06</span><span class="nav-item-label">Contact &amp; Resume</span></span><span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="nav-dialog-foot">
+        <div>Pithampur, M.P., India · +91 93024 33799 · prafulsonwane13@gmail.com</div>
+        <div class="nav-dialog-links">
+          <a href="./assets/aistudio/full_stack_developer_resume_praful_76a6b1e1.pdf" target="_blank" rel="noopener noreferrer">View Resume PDF ↗</a>
+          <a href="https://github.com/Praful8763s" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://linkedin.com/in/praful-sonwane-2a1a2a222" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="sub-hero">
+      <div class="wrap">
+        <a href="./work.html" class="mono-label" style="display:inline-block;margin-bottom:18px;color:var(--accent-lime);text-decoration:none;">← Back to All Projects</a>
+        <div class="cs-hero-grid">
+          <div>
+            <p id="cs-kicker" class="eyebrow-dark"></p>
+            <h1 class="cs-title">
+              <span id="cs-title-1"></span>
+              <span id="cs-title-2"></span>
+            </h1>
+            <p id="cs-lead" class="cs-lead"></p>
+            <p id="cs-body-1" class="cs-body"></p>
+            <p id="cs-body-2" class="cs-body"></p>
+            <div class="hero-cta-row">
+              <a id="cs-github-btn" class="btn-primary-dark" href="https://github.com/Praful8763s" target="_blank" rel="noopener noreferrer">View Source on GitHub ↗</a>
+              <a id="cs-resume-btn" class="btn-secondary-dark" href="./assets/aistudio/full_stack_developer_resume_praful_76a6b1e1.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
+            </div>
+          </div>
+          <aside class="cs-rail">
+            <div>
+              <h3>Key Highlights</h3>
+              <ul id="cs-highlights"></ul>
+            </div>
+            <div>
+              <h3>Engineering Disciplines</h3>
+              <ul id="cs-disciplines"></ul>
+            </div>
+            <div>
+              <h3>Scope &amp; Source</h3>
+              <ul id="cs-engagement"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-band-light">
+      <div class="wrap">
+        <p class="eyebrow-light">System Blueprints · Click Any Plate to Expand</p>
+        <div id="cs-gallery-grid" class="cs-gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="sub-band-white">
+      <div class="wrap">
+        <p class="eyebrow-light">Architecture Thesis</p>
+        <h2 id="cs-thesis" class="display-light" style="max-width:960px;"></h2>
+        <div class="before-after-grid">
+          <div class="ba-box">
+            <span class="mono-tag" style="color:var(--cells-body);">Problem Context</span>
+            <h3 id="cs-before-h"></h3>
+            <p id="cs-before-p" style="margin:0;color:var(--cells-body);"></p>
+          </div>
+          <div class="ba-box">
+            <span class="mono-tag" style="color:var(--cells-ink);">Engineered Solution</span>
+            <h3 id="cs-after-h"></h3>
+            <p id="cs-after-p" style="margin:0;color:var(--cells-body);"></p>
+          </div>
+        </div>
+        <div id="cs-metrics" class="metrics-grid"></div>
+      </div>
+    </section>
+
+    <section class="sub-band-light">
+      <div class="wrap">
+        <p class="eyebrow-light">Implementation Lifecycle</p>
+        <h2 class="display-light" style="margin-bottom:24px;">Four-Phase Build Breakdown</h2>
+        <div id="cs-phase-tabs" class="phase-tabs" role="tablist" aria-label="Build phases"></div>
+        <div id="cs-phase-panel"></div>
+      </div>
+    </section>
+
+    <section class="sub-band-white">
+      <div class="wrap">
+        <div class="toolbar-row">
+          <div>
+            <p class="eyebrow-light">Technical Artifacts</p>
+            <h2 class="display-light">Layer Inspection</h2>
+          </div>
+          <div id="cs-artifact-filters" class="filter-group" role="group" aria-label="Filter technical artifacts">
+            <button type="button" class="filter-btn is-active" data-artifact-cat="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-artifact-cat="frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="filter-btn" data-artifact-cat="backend" aria-pressed="false">Backend &amp; API</button>
+            <button type="button" class="filter-btn" data-artifact-cat="data" aria-pressed="false">Database</button>
+          </div>
+        </div>
+        <div id="cs-artifacts-grid" class="artifacts-grid"></div>
+      </div>
+    </section>
+
+    <section class="sub-band-light">
+      <div class="wrap">
+        <div class="cs-quote-box">
+          <blockquote id="cs-quote"></blockquote>
+          <div id="cs-quote-attr" class="mono-label" style="color:var(--accent-lime);"></div>
+        </div>
+
+        <p class="eyebrow-light">Technical Specification Sheet</p>
+        <dl id="cs-specs-table" style="margin:0;border-top:1px solid var(--rule-light);"></dl>
+
+        <div class="next-project-bar">
+          <span class="mono-tag" style="color:var(--cells-body);">Next Case Study</span>
+          <a id="cs-next-link" class="next-project-link" href="./work.html"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cs-lightbox" class="lightbox-backdrop" hidden>
+    <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Expanded blueprint viewer">
+      <div class="lightbox-bar">
+        <span id="lb-caption" class="mono-label" style="color:var(--paper-white);"></span>
+        <div class="lightbox-controls">
+          <button id="lb-prev" class="lightbox-btn" type="button">← Prev</button>
+          <button id="lb-next" class="lightbox-btn" type="button">Next →</button>
+          <button id="lb-close" class="lightbox-btn" type="button">Close ✕</button>
+        </div>
+      </div>
+      <img id="lb-img" alt="Expanded architecture diagram" />
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="eyebrow-dark" style="margin-bottom:10px;">Want a Code Walkthrough?</p>
+          <p class="footer-lead">Enter your email or inspect the repository directly on GitHub.</p>
+          <form id="footer-form" class="footer-form" novalidate>
+            <input id="footer-email" type="email" placeholder="recruiter@company.com" required />
+            <button id="footer-submit" type="submit" aria-label="Submit email"><span aria-hidden="true">→</span></button>
+          </form>
+          <div id="footer-status" class="footer-status" role="status" aria-live="polite"></div>
+        </div>
+        <div class="footer-col">
+          <h4>Portfolio</h4>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./work.html">Projects &amp; Code</a></li>
+            <li><a href="./materials.html">Technical Skills</a></li>
+            <li><a href="./practice.html">Experience</a></li>
+            <li><a href="./about.html">About &amp; Education</a></li>
+            <li><a href="./inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <ul>
+            <li><a href="https://github.com/Praful8763s/Employee_Leave_Management_System" target="_blank" rel="noopener noreferrer">Employee Leave HRMS ↗</a></li>
+            <li><a href="https://github.com/Praful8763s/Cake_WebSite-" target="_blank" rel="noopener noreferrer">Cake E-Commerce ↗</a></li>
+            <li><a href="https://github.com/Praful8763s/Virtual_classroom_app" target="_blank" rel="noopener noreferrer">Virtual Classroom ↗</a></li>
+            <li><a href="https://github.com/Praful8763s/Beauty-Palor-Sites" target="_blank" rel="noopener noreferrer">Beauty Parlour Site ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Links</h4>
+          <ul>
+            <li><a href="./assets/aistudio/full_stack_developer_resume_praful_76a6b1e1.pdf" target="_blank" rel="noopener noreferrer">View Resume PDF ↗</a></li>
+            <li><a href="https://linkedin.com/in/praful-sonwane-2a1a2a222" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:prafulsonwane13@gmail.com">prafulsonwane13@gmail.com</a></li>
+            <li><a href="tel:+919302433799">+91 93024 33799</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">SONWANE</div>
+      <div class="footer-bottom">
+        <span>© 2026 Praful Sonwane · Full Stack Developer</span>
+        <span>Pithampur, M.P., India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/pages/caseStudy.ts"></script>
+</body>
+</html>

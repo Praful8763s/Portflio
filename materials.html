@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Skills &amp; Stack — Praful Sonwane Full Stack Developer</title>
+  <meta name="description" content="Complete technical skills matrix for Praful Sonwane: Python, JavaScript ES6+, React.js, Django, Flask, FastAPI, DRF, MySQL, MongoDB, PostgreSQL, Pandas, Scikit-learn, NLP, Docker, Git, and SAP ABAP for HANA.">
+  <meta property="og:title" content="Technical Skills & Stack — Praful Sonwane">
+  <meta property="og:description" content="Interactive stack specimen inspector covering all 8 skill categories from Praful Sonwane's resume.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="./index.html">
+        <span>Praful Sonwane</span>
+        <span class="site-brand-sub">Full Stack Developer</span>
+      </a>
+      <nav class="header-nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./work.html">Projects &amp; Code</a>
+        <a href="./materials.html" class="is-current">Technical Skills</a>
+        <a href="./practice.html">Experience</a>
+        <a href="./about.html">About &amp; Education</a>
+        <a href="./inquiries.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-resume-btn" href="./assets/aistudio/full_stack_developer_resume_praful_76a6b1e1.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
+        <button id="nav-menu-btn" class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-dialog" aria-label="Open navigation menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="nav-dialog-backdrop" class="nav-dialog-backdrop" hidden>
+    <div id="nav-dialog" class="nav-dialog" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div>
+        <div class="nav-dialog-top">
+          <span class="mono-label">Praful Sonwane · Directory</span>
+          <button id="nav-dialog-close" class="nav-dialog-close" type="button">Close ✕</button>
+        </div>
+        <ul class="nav-dialog-list">
+          <li><a href="./index.html"><span><span class="nav-item-num">01</span><span class="nav-item-label">Home</span></span><span>→</span></a></li>
+          <li><a href="./work.html"><span><span class="nav-item-num">02</span><span class="nav-item-label">Projects &amp; Code</span></span><span>→</span></a></li>
+          <li><a href="./materials.html"><span><span class="nav-item-num">03</span><span class="nav-item-label">Technical Skills</span></span><span>→</span></a></li>
+          <li><a href="./practice.html"><span><span class="nav-item-num">04</span><span class="nav-item-label">Experience &amp; Process</span></span><span>→</span></a></li>
+          <li><a href="./about.html"><span><span class="nav-item-num">05</span><span class="nav-item-label">About &amp; Education</span></span><span>→</span></a></li>
+          <li><a href="./inquiries.html"><span><span class="nav-item-num">06</span><span class="nav-item-label">Contact &amp; Resume</span></span><span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="nav-dialog-foot">
+        <div>Pithampur, M.P., India · +91 93024 33799 · prafulsonwane13@gmail.com</div>
+        <div class="nav-dialog-links">
+          <a href="./assets/aistudio/full_stack_developer_resume_praful_76a6b1e1.pdf" target="_blank" rel="noopener noreferrer">View Resume PDF ↗</a>
+          <a href="https://github.com/Praful8763s" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://linkedin.com/in/praful-sonwane-2a1a2a222" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="sub-hero">
+      <div class="wrap">
+        <p class="eyebrow-dark">03 · Technical Skills Matrix · 8 Resume Categories</p>
+        <h1>Full-Stack &amp; <span class="italic-span">Data</span> Capabilities</h1>
+        <p class="sub-hero-lead">
+          Select any technology swatch below to inspect proficiency, applied tooling, internship usage, and linked GitHub case studies across Languages, Frontend, Backend, Data Science, ML/AI, Databases, Tools, and Architecture Concepts.
+        </p>
+      </div>
+    </section>
+
+    <section class="sub-band-light">
+      <div class="wrap">
+        <div class="materials-layout">
+          <div id="skill-shelves"></div>
+          <aside class="inspector-card" aria-label="Skill specimen inspector">
+            <div id="spec-swatch" class="inspector-swatch"></div>
+            <div id="spec-code" class="mono-tag" style="color:var(--cells-body);"></div>
+            <h3 id="spec-name"></h3>
+            <dl class="inspector-dl">
+              <div>
+                <dt>Category</dt>
+                <dd id="spec-category"></dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd id="spec-prof"></dd>
+              </div>
+              <div>
+                <dt>Applied Context</dt>
+                <dd id="spec-usage"></dd>
+              </div>
+              <div>
+                <dt>Ecosystem &amp; Tooling</dt>
+                <dd id="spec-tooling"></dd>
+              </div>
+            </dl>
+            <p id="spec-notes" style="margin:0 0 16px;font-size:14px;color:var(--cells-body);"></p>
+            <div class="mono-tag" style="color:var(--cells-body);">Linked Case Studies</div>
+            <div id="spec-projects" class="spec-proj-links"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-band-white">
+      <div class="wrap">
+        <div class="toolbar-row">
+          <div>
+            <p class="eyebrow-light">Applied Engineering Patterns</p>
+            <h2 class="display-light">Architecture &amp; Stack Studies</h2>
+          </div>
+          <div id="studies-filters" class="filter-group" role="group" aria-label="Filter engineering studies">
+            <button type="button" class="filter-btn is-active" data-study-cat="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-study-cat="Backend" aria-pressed="false">Backend</button>
+            <button type="button" class="filter-btn" data-study-cat="Frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="filter-btn" data-study-cat="Database" aria-pressed="false">Database</button>
+            <button type="button" class="filter-btn" data-study-cat="Data & ML" aria-pressed="false">Data &amp; ML</button>
+          </div>
+        </div>
+        <div id="studies-grid" class="studies-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="eyebrow-dark" style="margin-bottom:10px;">Looking for This Stack?</p>
+          <p class="footer-lead">Python, Django/DRF, FastAPI, React.js, SQL/NoSQL, and Data Science ready for your engineering team.</p>
+          <form id="footer-form" class="footer-form" novalidate>
+            <input id="footer-email" type="email" placeholder="recruiter@company.com" required />
+            <button id="footer-submit" type="submit" aria-label="Submit email"><span aria-hidden="true">→</span></button>
+          </form>
+          <div id="footer-status" class="footer-status" role="status" aria-live="polite"></div>
+        </div>
+        <div class="footer-col">
+          <h4>Portfolio</h4>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./work.html">Projects &amp; Code</a></li>
+            <li><a href="./materials.html">Technical Skills</a></li>
+            <li><a href="./practice.html">Experience</a></li>
+            <li><a href="./about.html">About &amp; Education</a></li>
+            <li><a href="./inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <ul>
+            <li><a href="https://github.com/Praful8763s/Employee_Leave_Management_System" target="_blank" rel="noopener noreferrer">Employee Leave HRMS ↗</a></li>
+            <li><a href="https://github.com/Praful8763s/Cake_WebSite-" target="_blank" rel="noopener noreferrer">Cake E-Commerce ↗</a></li>
+            <li><a href="https://github.com/Praful8763s/Virtual_classroom_app" target="_blank" rel="noopener noreferrer">Virtual Classroom ↗</a></li>
+            <li><a href="https://github.com/Praful8763s/Beauty-Palor-Sites" target="_blank" rel="noopener noreferrer">Beauty Parlour Site ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Links</h4>
+          <ul>
+            <li><a href="./assets/aistudio/full_stack_developer_resume_praful_76a6b1e1.pdf" target="_blank" rel="noopener noreferrer">View Resume PDF ↗</a></li>
+            <li><a href="https://linkedin.com/in/praful-sonwane-2a1a2a222" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:prafulsonwane13@gmail.com">prafulsonwane13@gmail.com</a></li>
+            <li><a href="tel:+919302433799">+91 93024 33799</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">SONWANE</div>
+      <div class="footer-bottom">
+        <span>© 2026 Praful Sonwane · Full Stack Developer</span>
+        <span>Pithampur, M.P., India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/pages/materials.ts"></script>
+</body>
+</html>
