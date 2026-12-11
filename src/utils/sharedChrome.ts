@@ -1,7 +1,60 @@
 import { PROFILE } from '../data/portfolioData';
 import { validateEmail } from './portfolioLogic';
+import { initScrollMotion } from './scrollMotion';
+import { SITE_PAGES, getAdjacentPages, resolveCurrentPageIndex } from './sitePages';
 
-export function initSharedChrome(): void {
+export interface SharedChromeOptions {
+  autoMotion?: boolean;
+}
+
+function mountSixPagePager(): void {
+  const mainEl = document.querySelector('main');
+  if (!mainEl || document.getElementById('site-six-page-pager')) return;
+
+  const currentIdx = resolveCurrentPageIndex(window.location.pathname);
+  const { prev, next } = getAdjacentPages(currentIdx);
+
+  const nav = document.createElement('nav');
+  nav.id = 'site-six-page-pager';
+  nav.className = 'site-pager-band';
+  nav.setAttribute('aria-label', 'Six-page website navigation');
+  nav.innerHTML = `
+    <div class="wrap site-pager-inner">
+      <a class="pager-edge-link" href="${prev?.href || './index.html'}">
+        <span class="pager-edge-kicker">← Page ${prev?.num || '06'}</span>
+        <span class="pager-edge-title">${prev?.shortTitle || 'Contact'}</span>
+      </a>
+      <div class="pager-steps" role="list" aria-label="All 6 pages">
+        ${SITE_PAGES.map(
+          (page, idx) => `
+            <a
+              class="pager-step-link ${idx === currentIdx ? 'is-current' : ''}"
+              href="${page.href}"
+              ${idx === currentIdx ? 'aria-current="page"' : ''}
+              title="${page.num} · ${page.title}"
+            >
+              <span class="pager-step-num">${page.num}</span>
+              <span class="pager-step-name">${page.shortTitle}</span>
+            </a>
+          `
+        ).join('')}
+      </div>
+      <a class="pager-edge-link pager-edge-next" href="${next?.href || './work.html'}">
+        <span class="pager-edge-kicker">Page ${next?.num || '02'} →</span>
+        <span class="pager-edge-title">${next?.shortTitle || 'Projects & Code'}</span>
+      </a>
+    </div>
+  `;
+  mainEl.appendChild(nav);
+}
+
+export function initSharedChrome(options: SharedChromeOptions = {}): void {
+  mountSixPagePager();
+  if (options.autoMotion !== false) {
+    requestAnimationFrame(() => {
+      initScrollMotion();
+    });
+  }
   const menuBtn = document.getElementById('nav-menu-btn');
   const backdrop = document.getElementById('nav-dialog-backdrop');
   const closeBtn = document.getElementById('nav-dialog-close');

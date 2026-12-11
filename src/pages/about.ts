@@ -63,6 +63,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const lbCap = document.getElementById('about-lb-cap');
   let activeLbIdx = 0;
 
+  if (lbImg && ABOUT_ARCHIVE_ITEMS[0]) {
+    lbImg.referrerPolicy = 'no-referrer';
+    lbImg.src = getPlateSvgDataUri(ABOUT_ARCHIVE_ITEMS[0].plateId);
+    lbImg.alt = ABOUT_ARCHIVE_ITEMS[0].alt;
+  }
+
   function openLightbox(idx: number) {
     if (!lightbox || !lbImg || !lbCap) return;
     activeLbIdx = (idx + ABOUT_ARCHIVE_ITEMS.length) % ABOUT_ARCHIVE_ITEMS.length;
@@ -89,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
           data-tile-idx="${item.index}"
           aria-label="Inspect ${item.short}"
         >
-          <img src="${getPlateSvgDataUri(item.plateId)}" alt="${item.alt}" loading="lazy" />
+          <img src="${getPlateSvgDataUri(item.plateId)}" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer" />
           <span class="archive-tile-label">${item.short}</span>
         </button>
       `

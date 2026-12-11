@@ -16,7 +16,7 @@ function renderGrid(items: ProjectItem[]): string {
           (p) => `
           <article class="work-card">
             <a class="work-card-media" href="./case-study.html?project=${p.slug}">
-              <img src="${getPlateSvgDataUri(p.plateId)}" alt="${p.name} architecture blueprint" loading="lazy" />
+              <img src="${getPlateSvgDataUri(p.plateId)}" alt="${p.name} showcase visual" loading="lazy" referrerpolicy="no-referrer" />
             </a>
             <div class="work-card-meta">
               <span class="mono-tag">${p.num} · ${p.category}</span>
@@ -47,7 +47,7 @@ function renderEditorial(items: ProjectItem[]): string {
           (p) => `
           <article class="ed-row">
             <a class="ed-media" href="./case-study.html?project=${p.slug}">
-              <img src="${getPlateSvgDataUri(p.plateId)}" alt="${p.name} system view" loading="lazy" />
+              <img src="${getPlateSvgDataUri(p.plateId)}" alt="${p.name} showcase visual" loading="lazy" referrerpolicy="no-referrer" />
             </a>
             <div class="ed-copy">
               <div class="work-card-meta">
@@ -97,7 +97,7 @@ function renderIndex(items: ProjectItem[]): string {
           .join('')}
       </div>
       <aside class="work-index-preview">
-        <img id="index-preview-img" src="${getPlateSvgDataUri(first.plateId)}" alt="${first.name}" />
+        <img id="index-preview-img" src="${getPlateSvgDataUri(first.plateId)}" alt="${first.name}" referrerpolicy="no-referrer" />
         <div id="index-preview-cap" class="idx-preview-cap">${first.name} · ${first.githubRepo}</div>
       </aside>
     </div>

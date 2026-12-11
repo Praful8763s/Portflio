@@ -523,7 +523,17 @@ function renderLayoutGraphic(spec: PlateSpec): string {
   return chipMarkup + rowBlocks;
 }
 
+export const AI_PROJECT_IMAGES: Record<string, string> = {
+  'proj-hrms-hero': './src/assets/images/hrms_leave_dashboard_1796958732308.jpg',
+  'proj-cake-hero': './src/assets/images/cake_ecommerce_store_1796958731825.jpg',
+  'proj-class-hero': './src/assets/images/virtual_classroom_platform_1796958733298.jpg',
+  'proj-beauty-hero': './src/assets/images/beauty_parlour_ecommerce_1796958733334.jpg',
+};
+
 export function getPlateSvgDataUri(plateId: string): string {
+  if (AI_PROJECT_IMAGES[plateId]) {
+    return AI_PROJECT_IMAGES[plateId];
+  }
   const spec = PLATES[plateId] || PLATES['proj-hrms-hero'];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
     <defs>

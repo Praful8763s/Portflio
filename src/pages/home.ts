@@ -7,6 +7,10 @@ import {
   RESUME_HIGHLIGHTS_STRIP,
 } from '../data/portfolioData';
 import { initSharedChrome } from '../utils/sharedChrome';
+import { initScrollMotion } from '../utils/scrollMotion';
+import { SITE_PAGES } from '../utils/sitePages';
+import { mountThreeHeroScene, type ThreeHeroController } from '../utils/threeHeroScene';
+import type { ThreeViewMode } from '../utils/threeSceneMath';
 import { getPlateSvgDataUri } from '../utils/visualPlates';
 
 interface TimelineEntry {
@@ -157,7 +161,7 @@ function hydrateScatterGallery(): void {
   container.innerHTML = SCATTER_PLATES.map(
     (item) => `
       <a class="float-photo" href="${item.href}" style="--x:${item.x};--y:${item.y};--w:${item.w};--rot:${item.rot};">
-        <img src="${getPlateSvgDataUri(item.plateId)}" alt="${item.alt}" loading="lazy" />
+        <img src="${getPlateSvgDataUri(item.plateId)}" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer" />
       </a>
     `
   ).join('');
@@ -170,7 +174,7 @@ function hydrateHighlightsStrip(): void {
     (card) => `
       <a class="strip-card" href="${card.href}">
         <div class="strip-card-media">
-          <img src="${getPlateSvgDataUri(card.plateId)}" alt="${card.alt}" loading="lazy" />
+          <img src="${getPlateSvgDataUri(card.plateId)}" alt="${card.alt}" loading="lazy" referrerpolicy="no-referrer" />
         </div>
         <h3 class="strip-card-title">${card.title}</h3>
       </a>
@@ -191,7 +195,7 @@ function hydrateTimeline(): void {
     visualEl.innerHTML = `
       <div class="cells-detail-card">
         <div class="cells-detail-media">
-          <img src="${getPlateSvgDataUri(entry.plateId)}" alt="${entry.title} — ${entry.org}" />
+          <img src="${getPlateSvgDataUri(entry.plateId)}" alt="${entry.title} — ${entry.org}" referrerpolicy="no-referrer" />
         </div>
         <div class="cells-detail-meta">
           <span class="mono-label">${entry.period}</span>
@@ -251,9 +255,9 @@ function hydrateBentoProjects(): void {
 
   grid.innerHTML = PROJECTS.map(
     (project) => `
-      <article class="bento-card">
+      <article class="bento-card" data-tilt-card>
         <a class="bento-media" href="./case-study.html?project=${project.slug}">
-          <img src="${getPlateSvgDataUri(project.plateId)}" alt="${project.name} architecture blueprint" loading="lazy" />
+          <img src="${getPlateSvgDataUri(project.plateId)}" alt="${project.name} showcase visual" loading="lazy" referrerpolicy="no-referrer" />
         </a>
         <div class="bento-body">
           <div class="bento-meta-row">
@@ -273,6 +277,21 @@ function hydrateBentoProjects(): void {
       </article>
     `
   ).join('');
+
+  // Subtle 3D perspective tilt on fine-pointer hover
+  if (window.matchMedia('(pointer: fine)').matches) {
+    grid.querySelectorAll<HTMLElement>('[data-tilt-card]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1100px) rotateX(${(-ny * 4.5).toFixed(2)}deg) rotateY(${(nx * 5.2).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
 }
 
 function hydrateMarquee(): void {
@@ -294,7 +313,7 @@ function hydrateMarquee(): void {
       .map(
         (item) => `
           <figure class="marquee-item">
-            <img src="${getPlateSvgDataUri(item.plateId)}" alt="${item.label}" loading="lazy" />
+            <img src="${getPlateSvgDataUri(item.plateId)}" alt="${item.label}" loading="lazy" referrerpolicy="no-referrer" />
             <figcaption>${item.label}</figcaption>
           </figure>
         `
@@ -369,6 +388,7 @@ function hydrateSelectedDirectory(): void {
     .join('');
 
   if (previewFrame && previewImg && previewCap) {
+    previewImg.referrerPolicy = 'no-referrer';
     const setPreview = (idx: number) => {
       const r = rows[idx];
       if (!r) return;
@@ -397,14 +417,102 @@ function hydrateSelectedDirectory(): void {
   }
 }
 
+function initThreeStage(): ThreeHeroController | null {
+  const stageEl = document.getElementById('three-hero-stage');
+  if (!stageEl) return null;
+
+  const captionEl = document.getElementById('three-stage-caption');
+  const controller = mountThreeHeroScene(stageEl, (caption) => {
+    if (captionEl) captionEl.textContent = caption;
+  });
+
+  const modeBtns = document.querySelectorAll<HTMLButtonElement>('[data-three-mode]');
+  const syncModeButtons = (activeMode: ThreeViewMode) => {
+    modeBtns.forEach((b) => {
+      const active = b.dataset.threeMode === activeMode;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  };
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = (btn.dataset.threeMode as ThreeViewMode) || 'studio';
+      controller.setMode(mode);
+      syncModeButtons(mode);
+    });
+  });
+
+  const pauseBtn = document.getElementById('three-pause-btn') as HTMLButtonElement | null;
+  pauseBtn?.addEventListener('click', () => {
+    const isPaused = controller.togglePause();
+    pauseBtn.textContent = isPaused ? 'Play' : 'Pause';
+    pauseBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+    pauseBtn.classList.toggle('is-active', isPaused);
+  });
+
+  document.getElementById('three-reset-btn')?.addEventListener('click', () => {
+    controller.resetCamera();
+    syncModeButtons('studio');
+  });
+
+  const dockWrap = document.getElementById('three-dock-wrap');
+  const dockToggle = document.getElementById('three-dock-toggle');
+  const toggleDock = () => {
+    if (!dockWrap || !dockToggle) return;
+    const collapsed = dockWrap.classList.toggle('is-collapsed');
+    dockToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    dockToggle.textContent = collapsed ? '▴ Show Controls' : '▾ Hide Controls';
+  };
+  dockToggle?.addEventListener('click', toggleDock);
+
+  window.addEventListener('keydown', (e) => {
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === 'h' || e.key === 'H') {
+      toggleDock();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    controller.dispose();
+  });
+
+  return controller;
+}
+
+function hydrateSixPageDirectory(): void {
+  const grid = document.getElementById('six-page-directory');
+  if (!grid) return;
+  grid.innerHTML = SITE_PAGES.map(
+    (page, idx) => `
+      <a class="page-dir-card ${idx === 0 ? 'is-current-page' : ''}" href="${page.href}">
+        <div class="page-dir-top">
+          <span class="page-dir-num">Page ${page.num}</span>
+          <span class="page-dir-arrow" aria-hidden="true">${idx === 0 ? 'Current' : 'Open →'}</span>
+        </div>
+        <h3 class="page-dir-title">${page.shortTitle}</h3>
+        <p class="page-dir-desc">${page.summary}</p>
+      </a>
+    `
+  ).join('');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  initSharedChrome();
+  initSharedChrome({ autoMotion: false });
   hydrateHeroStamp();
   hydrateValues();
+  const threeController = initThreeStage();
+  hydrateSixPageDirectory();
   hydrateScatterGallery();
   hydrateHighlightsStrip();
   hydrateTimeline();
   hydrateBentoProjects();
   hydrateMarquee();
   hydrateSelectedDirectory();
+
+  const cleanupMotion = initScrollMotion({
+    onThreeSectionRatio: (ratio) => threeController?.setScrollRatio(ratio),
+  });
+  window.addEventListener('pagehide', cleanupMotion);
 });

@@ -86,6 +86,12 @@ function hydrateCaseStudy(project: ProjectItem): void {
   const lbCaption = document.getElementById('lb-caption');
   let lbIndex = 0;
 
+  if (lbImg && project.galleryPlates[0]) {
+    lbImg.referrerPolicy = 'no-referrer';
+    lbImg.src = getPlateSvgDataUri(project.galleryPlates[0].plateId);
+    lbImg.alt = project.galleryPlates[0].alt;
+  }
+
   function openLightbox(idx: number) {
     if (!lightbox || !lbImg || !lbCaption) return;
     lbIndex = (idx + project.galleryPlates.length) % project.galleryPlates.length;
@@ -109,7 +115,7 @@ function hydrateCaseStudy(project: ProjectItem): void {
         (plate, idx) => `
         <figure class="cs-plate-card">
           <button type="button" class="cs-plate-btn" data-plate-idx="${idx}" aria-label="Expand ${plate.title}">
-            <img src="${getPlateSvgDataUri(plate.plateId)}" alt="${plate.alt}" loading="lazy" />
+            <img src="${getPlateSvgDataUri(plate.plateId)}" alt="${plate.alt}" loading="lazy" referrerpolicy="no-referrer" />
           </button>
           <figcaption class="cs-plate-cap">
             <strong>${plate.title}</strong>
@@ -166,7 +172,7 @@ function hydrateCaseStudy(project: ProjectItem): void {
           </dl>
         </div>
         <figure class="phase-media">
-          <img src="${getPlateSvgDataUri(phase.plateId)}" alt="${phase.heading}" />
+          <img src="${getPlateSvgDataUri(phase.plateId)}" alt="${phase.heading}" referrerpolicy="no-referrer" />
           <figcaption>${phase.caption}</figcaption>
         </figure>
       </div>
@@ -216,7 +222,7 @@ function hydrateCaseStudy(project: ProjectItem): void {
       .map(
         (a) => `
         <article class="artifact-card">
-          <img src="${getPlateSvgDataUri(a.plateId)}" alt="${a.title}" loading="lazy" />
+          <img src="${getPlateSvgDataUri(a.plateId)}" alt="${a.title}" loading="lazy" referrerpolicy="no-referrer" />
           <div class="artifact-body">
             <span class="mono-tag">${a.category.toUpperCase()}</span>
             <h3>${a.title}</h3>
